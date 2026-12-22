@@ -1,0 +1,12 @@
+# Build output (recreate with build.ps1)
+app/
+bin/
+bin-test/
+*.old-*
+
+# Local logs
+logs/
+*.log
+
+# Test pages
+web/_test*
