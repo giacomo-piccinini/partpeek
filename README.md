@@ -86,10 +86,10 @@ When the preview pane is too small, right-click a STEP or IGES file and choose *
 
 ```mermaid
 flowchart LR
-    A[File Explorer] --> B[Preview handler<br>PartPeek.Core.dll]
-    B -->|starts| C[PartPeek.exe<br>--preview]
-    C -->|STEP, IGES| D[WebView2<br>OpenCascade + three.js]
-    C -->|Fusion| E[Picture saved<br>in the file]
+    A["File Explorer"] --> B["Preview handler<br>PartPeek.Core.dll"]
+    B -->|starts| C["PartPeek.exe<br>--preview"]
+    C -->|STEP, IGES| D["WebView2<br>OpenCascade + three.js"]
+    C -->|Fusion| E["Picture saved<br>in the file"]
 ```
 
 The preview handler that Explorer loads is deliberately tiny. It only starts `PartPeek.exe`, which draws inside the preview pane from a separate process and closes when the pane goes away.
