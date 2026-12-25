@@ -1,6 +1,6 @@
 <div align="center">
 
-# STEP Viewer
+# PartPeek
 
 **Click a STEP file in File Explorer and see it in 3D, right there in the preview pane.**
 
@@ -59,7 +59,7 @@ Select [`examples/bearing-housing.step`](examples/bearing-housing.step) to try i
 powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
 ```
 
-This removes the registry entries and closes any open preview. You can then delete the project folder, along with the cache and log folders `%LOCALAPPDATA%\StepViewer` and `%USERPROFILE%\AppData\LocalLow\StepViewer`.
+This removes the registry entries and closes any open preview. You can then delete the project folder, along with the cache and log folders `%LOCALAPPDATA%\PartPeek` and `%USERPROFILE%\AppData\LocalLow\PartPeek`.
 
 </details>
 
@@ -76,23 +76,23 @@ In the preview pane, click the model first if the keys do not respond. The butto
 
 ## There is a window too
 
-When the preview pane is too small, right-click a STEP or IGES file and choose *Open with → STEP Viewer*. You can also start `app\StepViewer.exe` and drag a file into it. The window opens BREP files (`.brep`, `.brp`) as well.
+When the preview pane is too small, right-click a STEP or IGES file and choose *Open with → PartPeek*. You can also start `app\PartPeek.exe` and drag a file into it. The window opens BREP files (`.brep`, `.brp`) as well.
 
 <div align="center">
-<img src="docs/window.png" alt="The same model in the STEP Viewer window" width="640">
+<img src="docs/window.png" alt="The same model in the PartPeek window" width="640">
 </div>
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    A[File Explorer] --> B[Preview handler<br>StepViewer.Core.dll]
-    B -->|starts| C[StepViewer.exe<br>--preview]
+    A[File Explorer] --> B[Preview handler<br>PartPeek.Core.dll]
+    B -->|starts| C[PartPeek.exe<br>--preview]
     C -->|STEP, IGES| D[WebView2<br>OpenCascade + three.js]
     C -->|Fusion| E[Picture saved<br>in the file]
 ```
 
-The preview handler that Explorer loads is deliberately tiny. It only starts `StepViewer.exe`, which draws inside the preview pane from a separate process and closes when the pane goes away.
+The preview handler that Explorer loads is deliberately tiny. It only starts `PartPeek.exe`, which draws inside the preview pane from a separate process and closes when the pane goes away.
 
 [OpenCascade](https://github.com/Open-Cascade-SAS/OCCT), compiled to WebAssembly by [occt-import-js](https://github.com/kovacsv/occt-import-js), converts the model to triangles. [three.js](https://threejs.org) draws them.
 
@@ -108,7 +108,7 @@ The preview handler that Explorer loads is deliberately tiny. It only starts `St
 ## Troubleshooting
 
 - **No preview appears.** Close every Explorer window and try again. If you rebuilt after the first installation, sign out and back in, because Explorer can keep the old version loaded.
-- **The preview shows an error.** Look at `%USERPROFILE%\AppData\LocalLow\StepViewer\logs\preview.log`. The log stays on your PC, but it contains the paths of the files you previewed, so check it before sharing it.
+- **The preview shows an error.** Look at `%USERPROFILE%\AppData\LocalLow\PartPeek\logs\preview.log`. The log stays on your PC, but it contains the paths of the files you previewed, so check it before sharing it.
 
 ## License
 

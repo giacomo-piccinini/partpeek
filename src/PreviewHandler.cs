@@ -2,7 +2,7 @@
 // Loaded in-process by prevhost.exe through mscoree.dll; registered per-user by install.ps1.
 //
 // Design: this class stays tiny and never blocks prevhost. It only launches
-// "StepViewer.exe --preview <parent hwnd> <file>" as a separate process, which creates its
+// "PartPeek.exe --preview <parent hwnd> <file>" as a separate process, which creates its
 // window as a child of the preview pane and sizes itself to it. Unload kills that process.
 // A crash or hang in the viewer can therefore never freeze Explorer.
 using System;
@@ -13,7 +13,7 @@ using System.Runtime.InteropServices;
 
 [assembly: AssemblyVersion("1.2.0.0")]
 
-namespace StepViewer
+namespace PartPeek
 {
     [StructLayout(LayoutKind.Sequential)]
     public struct RECT { public int left, top, right, bottom; }
@@ -63,7 +63,7 @@ namespace StepViewer
         [DllImport("shell32.dll")] static extern int SHGetKnownFolderPath([MarshalAs(UnmanagedType.LPStruct)] Guid id, uint flags, IntPtr token, out IntPtr path);
         [DllImport("ole32.dll")] static extern void CoTaskMemFree(IntPtr p);
 
-        // %USERPROFILE%\AppData\LocalLow\StepViewer: the only place a low-integrity process
+        // %USERPROFILE%\AppData\LocalLow\PartPeek: the only place a low-integrity process
         // (Explorer's prevhost and everything it starts) is allowed to write.
         public static string LowDir
         {
@@ -77,7 +77,7 @@ namespace StepViewer
                 }
                 if (string.IsNullOrEmpty(root))
                     root = Path.Combine(Environment.GetEnvironmentVariable("USERPROFILE"), "AppData", "LocalLow");
-                return Path.Combine(root, "StepViewer");
+                return Path.Combine(root, "PartPeek");
             }
         }
 
@@ -100,7 +100,7 @@ namespace StepViewer
     [ComVisible(true)]
     [Guid("4b3d7c1e-9a52-4f0e-8d6b-2c5e7f1a9b30")]
     [ClassInterface(ClassInterfaceType.None)]
-    [ProgId("StepViewer.PreviewHandler")]
+    [ProgId("PartPeek.PreviewHandler")]
     public sealed class StepPreviewHandler : IPreviewHandler, IInitializeWithFile, IObjectWithSite, IOleWindow
     {
         [DllImport("user32.dll")] static extern IntPtr GetFocus();
@@ -122,7 +122,7 @@ namespace StepViewer
             if (string.IsNullOrEmpty(path) || parent == IntPtr.Zero) return;
             try
             {
-                var psi = new ProcessStartInfo(Path.Combine(Log.BaseDir, "StepViewer.exe"),
+                var psi = new ProcessStartInfo(Path.Combine(Log.BaseDir, "PartPeek.exe"),
                     "--preview " + parent.ToInt64() + " \"" + path + "\"");
                 psi.UseShellExecute = false;
                 psi.WorkingDirectory = Log.BaseDir;

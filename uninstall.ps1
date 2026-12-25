@@ -5,14 +5,14 @@ $C     = 'HKCU:\Software\Classes'
 foreach ($e in '.step', '.stp', '.iges', '.igs') {
     $k = "$C\$e\shellex\$iprev"
     if ((Test-Path -LiteralPath $k) -and (Get-Item -LiteralPath $k).GetValue('') -eq $clsid) { Remove-Item -LiteralPath $k -Force }
-    Remove-ItemProperty -LiteralPath "$C\$e\OpenWithProgids" -Name 'StepViewer.Model' -ErrorAction SilentlyContinue
+    Remove-ItemProperty -LiteralPath "$C\$e\OpenWithProgids" -Name 'PartPeek.Model' -ErrorAction SilentlyContinue
 }
 foreach ($e in '.f3d', '.f3z') {   # only our preview key: Fusion's own thumbnail handler stays
     $k = "$C\$e\shellex\$iprev"
     if ((Test-Path -LiteralPath $k) -and (Get-Item -LiteralPath $k).GetValue('') -eq $clsid) { Remove-Item -LiteralPath $k -Force }
 }
 Remove-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\PreviewHandlers' -Name $clsid -ErrorAction SilentlyContinue
-foreach ($k in "$C\CLSID\$clsid", "$C\StepViewer.Model", "$C\Applications\StepViewer.exe") {
+foreach ($k in "$C\CLSID\$clsid", "$C\PartPeek.Model", "$C\Applications\PartPeek.exe") {
     if (Test-Path -LiteralPath $k) { Remove-Item -LiteralPath $k -Recurse -Force }
 }
 Get-Process prevhost -ErrorAction SilentlyContinue | Stop-Process -Force

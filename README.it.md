@@ -1,6 +1,6 @@
 <div align="center">
 
-# STEP Viewer
+# PartPeek
 
 **Clicchi un file STEP in Esplora file e lo vedi in 3D, direttamente nel riquadro di anteprima.**
 
@@ -59,7 +59,7 @@ Per provarlo, seleziona [`examples/bearing-housing.step`](examples/bearing-housi
 powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
 ```
 
-Lo script toglie le voci di registro e chiude le anteprime aperte. Poi puoi eliminare la cartella del progetto e quelle di cache e log: `%LOCALAPPDATA%\StepViewer` e `%USERPROFILE%\AppData\LocalLow\StepViewer`.
+Lo script toglie le voci di registro e chiude le anteprime aperte. Poi puoi eliminare la cartella del progetto e quelle di cache e log: `%LOCALAPPDATA%\PartPeek` e `%USERPROFILE%\AppData\LocalLow\PartPeek`.
 
 </details>
 
@@ -76,10 +76,10 @@ Nel riquadro di anteprima, se i tasti non rispondono clicca prima sul modello.
 
 ## C'è anche la finestra
 
-Quando il riquadro è troppo piccolo, clicca col destro su un file STEP o IGES e scegli *Apri con → STEP Viewer*. Puoi anche avviare `app\StepViewer.exe` e trascinarci dentro un file. La finestra apre anche i file BREP (`.brep`, `.brp`).
+Quando il riquadro è troppo piccolo, clicca col destro su un file STEP o IGES e scegli *Apri con → PartPeek*. Puoi anche avviare `app\PartPeek.exe` e trascinarci dentro un file. La finestra apre anche i file BREP (`.brep`, `.brp`).
 
 <div align="center">
-<img src="docs/window.png" alt="Lo stesso modello nella finestra di STEP Viewer" width="640">
+<img src="docs/window.png" alt="Lo stesso modello nella finestra di PartPeek" width="640">
 </div>
 
 Il funzionamento interno e la risoluzione dei problemi sono descritti nel [README in inglese](README.md#how-it-works).

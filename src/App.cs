@@ -1,13 +1,13 @@
-// StepViewer.exe
-//   StepViewer.exe [file.step]                    normal window (double-click / "Apri con")
-//   StepViewer.exe --preview <hwnd> <file.step>   child window inside Explorer's preview pane
+// PartPeek.exe
+//   PartPeek.exe [file.step]                    normal window (double-click / "Apri con")
+//   PartPeek.exe --preview <hwnd> <file.step>   child window inside Explorer's preview pane
 using System;
 using System.Drawing;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-namespace StepViewer
+namespace PartPeek
 {
     static class App
     {
@@ -27,7 +27,7 @@ namespace StepViewer
             }
 
             var form = new Form();
-            form.Text = "STEP Viewer";
+            form.Text = "PartPeek";
             form.Size = new Size(1200, 850);
             form.StartPosition = FormStartPosition.CenterScreen;
             try { form.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch (Exception) { }

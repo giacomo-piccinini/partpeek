@@ -1,4 +1,4 @@
-// WebView2 host used by StepViewer.exe, both as a window and in --preview mode for Explorer.
+// WebView2 host used by PartPeek.exe, both as a window and in --preview mode for Explorer.
 // Written for the C# 5 compiler that ships with .NET Framework 4.x (no SDK needed).
 using System;
 using System.Drawing;
@@ -9,12 +9,12 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-namespace StepViewer
+namespace PartPeek
 {
     public class StepView : UserControl
     {
-        const string AppHost = "app.stepviewer.local";
-        const string FileHost = "file.stepviewer.local";
+        const string AppHost = "app.partpeek.local";
+        const string FileHost = "file.partpeek.local";
 
         static readonly Color Bg = Color.FromArgb(226, 231, 236);
         readonly bool preview;
@@ -77,7 +77,7 @@ namespace StepViewer
             // The preview runs at low integrity (inherited from prevhost): its profile must live in LocalLow
             string udf = preview
                 ? Path.Combine(Log.LowDir, "WebView2-preview")
-                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "StepViewer", "WebView2");
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PartPeek", "WebView2");
             Log.W("CreateAsync " + udf);
             var env = await CoreWebView2Environment.CreateAsync(null, udf, null);
             Log.W("Env ok " + env.BrowserVersionString);
@@ -107,7 +107,7 @@ namespace StepViewer
         void ShowError(Exception ex)
         {
             Log.W("ERROR " + ex);
-            fallback.Text = "STEP Viewer non riesce ad avviare WebView2:\r\n" + ex.Message;
+            fallback.Text = "PartPeek non riesce ad avviare WebView2:\r\n" + ex.Message;
             fallback.Visible = true;
             fallback.BringToFront();
         }

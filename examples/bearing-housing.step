@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('FreeCAD Model'),'2;1');
-FILE_NAME('bearing-housing.step','2026-12-25T00:00:00',('STEP Viewer'),(''),'FreeCAD','FreeCAD','');
+FILE_NAME('bearing-housing.step','2026-12-25T00:00:00',('PartPeek'),(''),'FreeCAD','FreeCAD','');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;
 DATA;

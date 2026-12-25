@@ -172,7 +172,7 @@ async function loadBuffer(buffer, name) {
   info.classList.remove('hide');
   bar.classList.remove('hide');
   setStatus('', 'hidden');
-  document.title = name + ' — STEP Viewer';
+  document.title = name + ' — PartPeek';
   applyWire();
   setView('iso');
 }
