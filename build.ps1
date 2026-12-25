@@ -1,5 +1,7 @@
 ﻿# Builds app\ with the .NET Framework compiler already in Windows (no SDK needed).
-param([string]$Out = 'app')
+#   build.ps1              compile into app\
+#   build.ps1 -Installer   also create dist\PartPeek-Setup-<version>.exe (needs Inno Setup 6)
+param([string]$Out = 'app', [switch]$Installer)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $csc  = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
@@ -32,5 +34,11 @@ Remove-Item "$bin\web\_test*" -ErrorAction SilentlyContinue
 Get-ChildItem $bin -Recurse -File | Unblock-File
 "Build OK -> $bin"
 
-
-
+if ($Installer) {
+    $iscc = "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" |
+        Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+    if (-not $iscc) { throw 'Inno Setup 6 not found. Install it with: winget install JRSoftware.InnoSetup' }
+    & $iscc /Q "/DBuild=$bin" "$root\installer\PartPeek.iss"
+    if ($LASTEXITCODE) { throw 'installer build failed' }
+    Get-ChildItem "$root\dist" -Filter *.exe | ForEach-Object { "Installer -> $($_.FullName)" }
+}

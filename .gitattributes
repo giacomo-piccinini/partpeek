@@ -1,6 +1,7 @@
 * text=auto
 *.ps1 text eol=crlf
 *.cs  text eol=crlf
+*.iss text eol=crlf
 *.dll binary
 *.wasm binary
 *.png binary

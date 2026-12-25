@@ -38,30 +38,15 @@ Fusion keeps its geometry in a closed format, so a 3D preview of those files is 
 
 ## Installation
 
-You need 64-bit Windows 10 or 11, .NET Framework 4.8 and the [WebView2 runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Up-to-date systems normally have both already. There is no SDK to install: the build uses the C# compiler included in Windows.
+1. Download `PartPeek-Setup-<version>.exe` from the [latest release](https://github.com/giacomo-piccinini/partpeek/releases/latest) and run it.
+2. Close and reopen any File Explorer window, then press <kbd>Alt</kbd>+<kbd>P</kbd> if the preview pane is hidden.
+3. Select a STEP or IGES file. If you have none at hand, try [`bearing-housing.step`](examples/bearing-housing.step).
 
-1. Clone the repository, or download the ZIP and extract it. Choose a folder you intend to keep, because Explorer loads the preview from there.
-2. Open PowerShell in that folder and run:
+PartPeek is installed for your user only, in `%LOCALAPPDATA%\Programs\PartPeek`. To remove it, uninstall it from the Windows settings like any other app.
 
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\build.ps1
-   powershell -ExecutionPolicy Bypass -File .\install.ps1
-   ```
+The setup is not digitally signed, so Windows may show a "Windows protected your PC" message. If you downloaded it from this page, choose *More info → Run anyway*. You can also [build it yourself](#building-from-source).
 
-3. Close and reopen File Explorer, then press <kbd>Alt</kbd>+<kbd>P</kbd> to show the preview pane.
-
-Select [`examples/bearing-housing.step`](examples/bearing-housing.step) to try it. If you move the folder later, run `install.ps1` again from the new location.
-
-<details>
-<summary><b>Uninstalling</b></summary>
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
-```
-
-This removes the registry entries and closes any open preview. You can then delete the project folder, along with the cache and log folders `%LOCALAPPDATA%\PartPeek` and `%USERPROFILE%\AppData\LocalLow\PartPeek`.
-
-</details>
+**Requirements:** 64-bit (x64) Windows 10 or 11, .NET Framework 4.8 and the [WebView2 runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Up-to-date systems normally have both already, and the setup tells you if something is missing.
 
 ## Controls
 
@@ -76,7 +61,7 @@ In the preview pane, click the model first if the keys do not respond. The butto
 
 ## There is a window too
 
-When the preview pane is too small, right-click a STEP or IGES file and choose *Open with → PartPeek*. You can also start `app\PartPeek.exe` and drag a file into it. The window opens BREP files (`.brep`, `.brp`) as well.
+When the preview pane is too small, right-click a STEP or IGES file and choose *Open with → PartPeek*. You can also start PartPeek from the Start menu and drag a file into it. The window opens BREP files (`.brep`, `.brp`) as well.
 
 <div align="center">
 <img src="docs/window.png" alt="The same model in the PartPeek window" width="640">
@@ -102,12 +87,22 @@ The preview handler that Explorer loads is deliberately tiny. It only starts `Pa
 | `web/` | The 3D view, with its libraries in `web/vendor/` |
 | `lib/` | .NET libraries used by the build |
 | `examples/` | Sample model, made for this project |
-| `build.ps1` | Compiles everything into `app/`, which is not tracked by git |
-| `install.ps1`, `uninstall.ps1` | Add and remove the registration for the current user |
+| `installer/` | Setup definition for Inno Setup, including the registry entries |
+| `build.ps1` | Compiles the app and creates the setup |
+
+## Building from source
+
+The app needs no SDK: `build.ps1` uses the C# compiler included in Windows. The setup is created with [Inno Setup 6](https://jrsoftware.org/isinfo.php), which you can get with `winget install JRSoftware.InnoSetup`.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1 -Installer
+```
+
+The app is compiled into `app/` and the setup is saved in `dist/`. Without `-Installer`, only the app is compiled.
 
 ## Troubleshooting
 
-- **No preview appears.** Close every Explorer window and try again. If you rebuilt after the first installation, sign out and back in, because Explorer can keep the old version loaded.
+- **No preview appears.** Close every Explorer window and try again. If that is not enough, sign out of Windows and back in.
 - **The preview shows an error.** Look at `%USERPROFILE%\AppData\LocalLow\PartPeek\logs\preview.log`. The log stays on your PC, but it contains the paths of the files you previewed, so check it before sharing it.
 
 ## License

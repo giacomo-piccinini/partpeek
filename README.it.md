@@ -38,30 +38,15 @@ Fusion salva la geometria in un formato chiuso, quindi per quei file qui l'antep
 
 ## Installazione
 
-Servono Windows 10 o 11 a 64 bit, .NET Framework 4.8 e il [runtime WebView2](https://developer.microsoft.com/microsoft-edge/webview2/). Sui sistemi aggiornati di solito ci sono già entrambi. Non c'è nessun SDK da installare: la build usa il compilatore C# incluso in Windows.
+1. Scarica `PartPeek-Setup-<versione>.exe` dall'[ultima release](https://github.com/giacomo-piccinini/partpeek/releases/latest) e avvialo.
+2. Chiudi e riapri le finestre di Esplora file, poi premi <kbd>Alt</kbd>+<kbd>P</kbd> se il riquadro di anteprima è nascosto.
+3. Seleziona un file STEP o IGES. Se non ne hai uno sottomano, prova [`bearing-housing.step`](examples/bearing-housing.step).
 
-1. Clona il repository, oppure scarica lo ZIP ed estrailo. Scegli una cartella definitiva, perché Esplora file carica l'anteprima da lì.
-2. Apri PowerShell in quella cartella ed esegui:
+PartPeek si installa solo per il tuo utente, in `%LOCALAPPDATA%\Programs\PartPeek`. Per toglierlo, disinstallalo dalle impostazioni di Windows come qualsiasi altra app.
 
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\build.ps1
-   powershell -ExecutionPolicy Bypass -File .\install.ps1
-   ```
+Il programma di installazione non ha una firma digitale, quindi Windows può mostrare il messaggio "PC protetto da Windows". Se l'hai scaricato da questa pagina, scegli *Ulteriori informazioni → Esegui comunque*. In alternativa puoi [compilarlo da te](README.md#building-from-source).
 
-3. Chiudi e riapri Esplora file, poi premi <kbd>Alt</kbd>+<kbd>P</kbd> per mostrare il riquadro di anteprima.
-
-Per provarlo, seleziona [`examples/bearing-housing.step`](examples/bearing-housing.step). Se poi sposti la cartella, riesegui `install.ps1` dalla nuova posizione.
-
-<details>
-<summary><b>Disinstallazione</b></summary>
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
-```
-
-Lo script toglie le voci di registro e chiude le anteprime aperte. Poi puoi eliminare la cartella del progetto e quelle di cache e log: `%LOCALAPPDATA%\PartPeek` e `%USERPROFILE%\AppData\LocalLow\PartPeek`.
-
-</details>
+**Requisiti:** Windows 10 o 11 a 64 bit (x64), .NET Framework 4.8 e il [runtime WebView2](https://developer.microsoft.com/microsoft-edge/webview2/). Sui sistemi aggiornati di solito ci sono già entrambi, e l'installazione ti avvisa se manca qualcosa.
 
 ## Comandi
 
@@ -76,13 +61,13 @@ Nel riquadro di anteprima, se i tasti non rispondono clicca prima sul modello.
 
 ## C'è anche la finestra
 
-Quando il riquadro è troppo piccolo, clicca col destro su un file STEP o IGES e scegli *Apri con → PartPeek*. Puoi anche avviare `app\PartPeek.exe` e trascinarci dentro un file. La finestra apre anche i file BREP (`.brep`, `.brp`).
+Quando il riquadro è troppo piccolo, clicca col destro su un file STEP o IGES e scegli *Apri con → PartPeek*. Puoi anche avviare PartPeek dal menu Start e trascinarci dentro un file. La finestra apre anche i file BREP (`.brep`, `.brp`).
 
 <div align="center">
 <img src="docs/window.png" alt="Lo stesso modello nella finestra di PartPeek" width="640">
 </div>
 
-Il funzionamento interno e la risoluzione dei problemi sono descritti nel [README in inglese](README.md#how-it-works).
+Il funzionamento interno, la compilazione e la risoluzione dei problemi sono descritti nel [README in inglese](README.md#how-it-works).
 
 ## Licenza
 

@@ -1,5 +1,5 @@
 ﻿// Explorer preview pane handler (IPreviewHandler) for .step/.stp/.iges/.igs.
-// Loaded in-process by prevhost.exe through mscoree.dll; registered per-user by install.ps1.
+// Loaded in-process by prevhost.exe through mscoree.dll; registered per-user by the installer.
 //
 // Design: this class stays tiny and never blocks prevhost. It only launches
 // "PartPeek.exe --preview <parent hwnd> <file>" as a separate process, which creates its
@@ -57,7 +57,7 @@ namespace PartPeek
     {
         public static string BaseDir
         {
-            get { return Path.GetDirectoryName(new Uri(Assembly.GetExecutingAssembly().CodeBase).LocalPath); }
+            get { return Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location); }
         }
 
         [DllImport("shell32.dll")] static extern int SHGetKnownFolderPath([MarshalAs(UnmanagedType.LPStruct)] Guid id, uint flags, IntPtr token, out IntPtr path);
