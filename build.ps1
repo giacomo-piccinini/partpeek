@@ -1,4 +1,4 @@
-﻿# Builds bin\ with the .NET Framework compiler already in Windows (no SDK needed).
+﻿# Builds app\ with the .NET Framework compiler already in Windows (no SDK needed).
 param([string]$Out = 'app')
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot

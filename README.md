@@ -1,29 +1,117 @@
-﻿# STEP Viewer
+<div align="center">
 
-Visualizzatore leggero per file **STEP / STP / IGES / IGS** (OpenCascade in WebAssembly + three.js, dentro WebView2).
+# STEP Viewer
 
-- `app\StepViewer.exe [file]` — apre un modello (anche trascinandolo nella finestra o con *Apri…*).
-- Anteprima nel riquadro di Esplora file (Alt+P) per .step .stp .iges .igs.
-- Anteprima anche per **Fusion .f3d / .f3z**: solo l'immagine che Fusion salva nel file (`Previews/small.png`; per gli .f3z quella del progetto principale indicato in `Manifest.json`). La geometria Fusion è in formato chiuso, quindi niente 3D. Fusion resta il programma che li apre. Le voci interne compresse con Zstandard si leggono con ZstdSharp (MIT, in `lib\` con le sue dipendenze System.Memory & co.).
-- Tasti: F/0 inquadra · 1 fronte · 7 alto · 3 destra · E spigoli · W wireframe · O apri.
+**Click a STEP file in File Explorer and see it in 3D, right there in the preview pane.**
 
-## Installazione (dopo il clone)
-Su Windows 10/11 con .NET Framework 4.8 e il runtime WebView2 (già presenti di serie), da PowerShell nella cartella del repo:
+![Platform: Windows 10 and 11](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4)
+![.NET Framework 4.8](https://img.shields.io/badge/.NET%20Framework-4.8-512BD4)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
+
+[Install](#installation) · [How it works](#how-it-works) · [Leggi in italiano](README.it.md)
+
+![A STEP file selected in File Explorer, with its 3D model in the preview pane](docs/explorer-preview.png)
+
+</div>
+
+## Why
+
+There are plenty of 3D viewers. What I missed was a quick look at a model **without opening anything**: Windows previews images and PDFs in File Explorer, but not STEP files. With a folder full of parts, finding the right one meant opening them one by one.
+
+So I made this for my own work: select a file, see the part, move on to the next. If it is handy for you too, all the better.
+
+## What you get
+
+- **A real 3D preview, not a thumbnail.** Orbit, pan and zoom inside the preview pane.
+- **The basics at a glance.** Overall dimensions, number of bodies, part colors, edges, wireframe and standard views.
+- **Explorer stays safe.** The preview runs in its own process, so a heavy or broken file does not take Explorer down with it.
+- **Your setup stays as it is.** No admin rights, and your default CAD program does not change.
+- **Your files stay on your PC.** Models are read locally and are not uploaded anywhere.
+
+| Format | In the preview pane |
+|---|---|
+| STEP (`.step`, `.stp`) | Interactive 3D |
+| IGES (`.iges`, `.igs`) | Interactive 3D |
+| Autodesk Fusion (`.f3d`, `.f3z`) | The picture Fusion saved in the file |
+
+Fusion keeps its geometry in a closed format, so a 3D preview of those files is not possible here.
+
+## Installation
+
+You need 64-bit Windows 10 or 11, .NET Framework 4.8 and the [WebView2 runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Up-to-date systems normally have both already. There is no SDK to install: the build uses the C# compiler included in Windows.
+
+1. Clone the repository, or download the ZIP and extract it. Choose a folder you intend to keep, because Explorer loads the preview from there.
+2. Open PowerShell in that folder and run:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\build.ps1
+   powershell -ExecutionPolicy Bypass -File .\install.ps1
+   ```
+
+3. Close and reopen File Explorer, then press <kbd>Alt</kbd>+<kbd>P</kbd> to show the preview pane.
+
+Select [`examples/bearing-housing.step`](examples/bearing-housing.step) to try it. If you move the folder later, run `install.ps1` again from the new location.
+
+<details>
+<summary><b>Uninstalling</b></summary>
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1
-powershell -ExecutionPolicy Bypass -File .\install.ps1
+powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
 ```
 
-Poi chiudi e riapri Esplora file. La cartella `app\` è generata dalla build e non è nel repo.
+This removes the registry entries and closes any open preview. You can then delete the project folder, along with the cache and log folders `%LOCALAPPDATA%\StepViewer` and `%USERPROFILE%\AppData\LocalLow\StepViewer`.
 
-## Comandi
-- `build.ps1` — ricompila in `app\` con il compilatore C# già presente in Windows (nessun SDK).
-- `install.ps1` — registra anteprima e voce "Apri con" **solo per l'utente corrente** (HKCU, niente admin). Non cambia il programma predefinito.
-- `uninstall.ps1` — toglie tutto quello che ha messo `install.ps1`.
+</details>
 
-Se sposti la cartella, rilancia `install.ps1` (la registrazione punta a `app\StepViewer.Core.dll`).
+## Controls
 
-L'anteprima gira in un processo separato (`StepViewer.exe --preview`): se il viewer si pianta, Esplora file non ne risente. L'anteprima gira a integrità bassa (sandbox di Explorer): profilo WebView2 e log stanno in `%USERPROFILE%\AppData\LocalLow\StepViewer`.
+| Action | Input |
+|---|---|
+| Orbit / pan / zoom | Left drag / right drag / wheel |
+| Fit, isometric view | <kbd>F</kbd> or <kbd>0</kbd> |
+| Front / right / top view | <kbd>1</kbd> / <kbd>3</kbd> / <kbd>7</kbd> |
+| Edges, wireframe | <kbd>E</kbd>, <kbd>W</kbd> |
 
+In the preview pane, click the model first if the keys do not respond. The buttons are currently in Italian only.
 
+## There is a window too
+
+When the preview pane is too small, right-click a STEP or IGES file and choose *Open with → STEP Viewer*. You can also start `app\StepViewer.exe` and drag a file into it. The window opens BREP files (`.brep`, `.brp`) as well.
+
+<div align="center">
+<img src="docs/window.png" alt="The same model in the STEP Viewer window" width="640">
+</div>
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[File Explorer] --> B[Preview handler<br>StepViewer.Core.dll]
+    B -->|starts| C[StepViewer.exe<br>--preview]
+    C -->|STEP, IGES| D[WebView2<br>OpenCascade + three.js]
+    C -->|Fusion| E[Picture saved<br>in the file]
+```
+
+The preview handler that Explorer loads is deliberately tiny. It only starts `StepViewer.exe`, which draws inside the preview pane from a separate process and closes when the pane goes away.
+
+[OpenCascade](https://github.com/Open-Cascade-SAS/OCCT), compiled to WebAssembly by [occt-import-js](https://github.com/kovacsv/occt-import-js), converts the model to triangles. [three.js](https://threejs.org) draws them.
+
+| Path | Contents |
+|---|---|
+| `src/` | C# source: preview handler, application and WebView2 host |
+| `web/` | The 3D view, with its libraries in `web/vendor/` |
+| `lib/` | .NET libraries used by the build |
+| `examples/` | Sample model, made for this project |
+| `build.ps1` | Compiles everything into `app/`, which is not tracked by git |
+| `install.ps1`, `uninstall.ps1` | Add and remove the registration for the current user |
+
+## Troubleshooting
+
+- **No preview appears.** Close every Explorer window and try again. If you rebuilt after the first installation, sign out and back in, because Explorer can keep the old version loaded.
+- **The preview shows an error.** Look at `%USERPROFILE%\AppData\LocalLow\StepViewer\logs\preview.log`. The log stays on your PC, but it contains the paths of the files you previewed, so check it before sharing it.
+
+## License
+
+Released under the [MIT License](LICENSE). The bundled libraries keep their own licenses, listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+Autodesk and Fusion are trademarks of Autodesk, Inc. This project is not affiliated with or endorsed by Autodesk.

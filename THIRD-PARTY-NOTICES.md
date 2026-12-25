@@ -1,11 +1,16 @@
-# Componenti di terze parti
+# Third-party components
 
-Il repository include questi componenti già compilati, perché la build non usa NuGet né npm.
+These components are included in the repository in compiled form, so that the build needs neither NuGet nor npm. They are unmodified and keep their own licenses.
 
-| Componente | Dove | Versione | Licenza |
+| Component | Location | Version | License |
 |---|---|---|---|
-| three.js (+ OrbitControls) | `web/vendor/` | 0.188 | MIT, vedi `web/vendor/LICENSE.three.txt` |
-| occt-import-js (OpenCascade in WebAssembly) | `web/vendor/` | 0.0.23 | LGPL-2.1, vedi `web/vendor/license.occt-import-js.txt` e `license.occt.txt` |
-| Microsoft WebView2 SDK (Core, WinForms, WebView2Loader) | `lib/` | 1.0.4402.50 | Microsoft WebView2 SDK license (binari ridistribuibili) |
-| ZstdSharp | `lib/ZstdSharp.dll` | 0.9.1 | MIT, https://github.com/oleg-st/ZstdSharp |
-| System.Memory, System.Buffers, System.Numerics.Vectors, System.Runtime.CompilerServices.Unsafe, System.Threading.Tasks.Extensions | `lib/` | 4.6.0 / 6.1.0 / 4.5.4 | MIT (.NET Foundation) |
+| [three.js](https://github.com/mrdoob/three.js) (with OrbitControls) | `web/vendor/` | 0.188.0 | MIT, [text](web/vendor/LICENSE.three.txt) |
+| [occt-import-js](https://github.com/kovacsv/occt-import-js) | `web/vendor/` | 0.0.23 | LGPL-2.1, [text](web/vendor/license.occt-import-js.txt) |
+| [Open CASCADE Technology](https://github.com/Open-Cascade-SAS/OCCT), compiled into `occt-import-js.wasm` | `web/vendor/` | as shipped in occt-import-js 0.0.23 | LGPL-2.1, [text](web/vendor/license.occt.txt) |
+| [Microsoft WebView2 SDK](https://www.nuget.org/packages/Microsoft.Web.WebView2) (Core, WinForms, WebView2Loader) | `lib/` | 1.0.4402.50 | BSD-style, [text](licenses/WebView2.txt) |
+| [ZstdSharp](https://github.com/oleg-st/ZstdSharp) | `lib/` | 0.9.1 | MIT, [text](licenses/ZstdSharp.txt) |
+| System.Buffers, System.Memory, System.Numerics.Vectors | `lib/` | 4.6.0 | MIT, [text](licenses/dotnet.txt) |
+| System.Runtime.CompilerServices.Unsafe | `lib/` | 6.1.0 | MIT, [text](licenses/dotnet.txt) |
+| System.Threading.Tasks.Extensions | `lib/` | 4.5.4 | MIT, [text](licenses/dotnet.txt) |
+
+The LGPL components are separate files, loaded at run time by `web/worker.js`. To use your own build of occt-import-js, replace `occt-import-js.js` and `occt-import-js.wasm` in `web/vendor/` and run `build.ps1` again.

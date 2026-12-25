@@ -3,3 +3,8 @@
 *.cs  text eol=crlf
 *.dll binary
 *.wasm binary
+*.png binary
+*.step text eol=lf
+
+# Third-party files: keep them byte-for-byte as released
+web/vendor/** -text linguist-vendored
