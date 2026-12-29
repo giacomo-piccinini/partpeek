@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
+import { handToHost } from './host.js';
 
 const qs = new URLSearchParams(location.search);
 const PREVIEW = qs.has('preview');
@@ -226,6 +227,7 @@ window.addEventListener('keydown', (e) => {
 
 async function openFile(file) {
   if (!file) return;
+  if (/\.hei[cf]$/i.test(file.name)) { handToHost(file); return; }   // photos have their own page
   loadBuffer(await file.arrayBuffer(), file.name);
 }
 $('picker').addEventListener('change', (e) => openFile(e.target.files[0]));

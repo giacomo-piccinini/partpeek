@@ -21,6 +21,7 @@ namespace PartPeek
         readonly WebView2 web;
         readonly Label fallback;
         Task initTask;
+        string current;
 
         public StepView(bool preview)
         {
@@ -43,6 +44,7 @@ namespace PartPeek
             try
             {
                 Log.W("Open " + path);
+                current = path;
                 if (initTask == null) initTask = InitAsync();
                 await initTask;
                 Log.W("Init ok");
@@ -59,7 +61,8 @@ namespace PartPeek
                 core.SetVirtualHostNameToFolderMapping(FileHost, dir, CoreWebView2HostResourceAccessKind.Allow);
 
                 string fileUrl = "https://" + FileHost + "/" + Uri.EscapeDataString(name);
-                string url = "https://" + AppHost + "/index.html?file=" + Uri.EscapeDataString(fileUrl)
+                string page = IsPhoto(path) ? "/photo.html" : "/index.html";
+                string url = "https://" + AppHost + page + "?file=" + Uri.EscapeDataString(fileUrl)
                            + "&name=" + Uri.EscapeDataString(name) + (preview ? "&preview=1" : "");
                 core.Navigate(url);
             }
@@ -67,6 +70,41 @@ namespace PartPeek
             {
                 ShowError(ex);
             }
+        }
+
+        public static bool IsPhoto(string path)
+        {
+            string e = (Path.GetExtension(path) ?? "").ToLowerInvariant();
+            return e == ".heic" || e == ".heif";
+        }
+
+        // Messages from the page (window only): "open" carries a dropped or picked file,
+        // "photos" asks for the other photos in the folder (one name per line).
+        void OnMessage(CoreWebView2WebMessageReceivedEventArgs e)
+        {
+            try
+            {
+                string msg = e.TryGetWebMessageAsString();
+                if (msg == "open")
+                {
+                    foreach (object o in e.AdditionalObjects)
+                    {
+                        var f = o as CoreWebView2File;
+                        if (f == null || !File.Exists(f.Path)) continue;
+                        string path = f.Path;
+                        BeginInvoke(new Action(() => Open(path)));      // not from inside the event
+                        return;
+                    }
+                }
+                else if (msg == "photos" && current != null && IsPhoto(current))
+                {
+                    var names = new System.Collections.Generic.List<string>();
+                    foreach (string p in Directory.EnumerateFiles(Path.GetDirectoryName(current)))
+                        if (IsPhoto(p)) names.Add(Path.GetFileName(p));
+                    web.CoreWebView2.PostWebMessageAsString(string.Join("\n", names));
+                }
+            }
+            catch (Exception ex) { Log.W("ERROR message " + ex.Message); }
         }
 
         async Task InitAsync()
@@ -99,6 +137,7 @@ namespace PartPeek
             {
                 if (!e.Uri.StartsWith("https://" + AppHost + "/", StringComparison.OrdinalIgnoreCase)) e.Cancel = true;
             };
+            if (!preview) core.WebMessageReceived += (s, e) => OnMessage(e);
             core.DocumentTitleChanged += (s, e) => { var h = TitleChanged; if (h != null) h(core.DocumentTitle); };
         }
 

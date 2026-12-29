@@ -1,4 +1,4 @@
-﻿// Explorer preview pane handler (IPreviewHandler) for .step/.stp/.iges/.igs.
+﻿// Explorer preview pane handler (IPreviewHandler) for STEP, IGES, Fusion and HEIC files.
 // Loaded in-process by prevhost.exe through mscoree.dll; registered per-user by the installer.
 //
 // Design: this class stays tiny and never blocks prevhost. It only launches
@@ -11,7 +11,7 @@ using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
 
-[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.3.0.0")]
 
 namespace PartPeek
 {

@@ -46,12 +46,14 @@ Name: "it"; MessagesFile: "compiler:Languages\Italian.isl"
 [CustomMessages]
 en.ModelType=3D model (STEP/IGES)
 it.ModelType=Modello 3D STEP/IGES
+en.PhotoType=HEIC photo
+it.PhotoType=Foto HEIC
 en.NeedDotNet=PartPeek needs .NET Framework 4.8 or later. Install it from Microsoft, then run this setup again.
 it.NeedDotNet=PartPeek richiede .NET Framework 4.8 o successivo. Installalo dal sito Microsoft, poi riavvia questo programma.
 en.NeedWebView=The Microsoft Edge WebView2 runtime was not found. PartPeek will be installed, but 3D previews need it. You can download it from:%n%nhttps://developer.microsoft.com/microsoft-edge/webview2/
 it.NeedWebView=Il runtime Microsoft Edge WebView2 non è presente. PartPeek verrà installato, ma le anteprime 3D ne hanno bisogno. Puoi scaricarlo da:%n%nhttps://developer.microsoft.com/microsoft-edge/webview2/
-en.HowTo=To see a model, select a STEP or IGES file in File Explorer. If the preview pane is hidden, press Alt+P. Explorer windows that are already open must be closed and reopened.
-it.HowTo=Per vedere un modello, seleziona un file STEP o IGES in Esplora file. Se il riquadro di anteprima è nascosto, premi Alt+P. Le finestre di Esplora file già aperte vanno chiuse e riaperte.
+en.HowTo=To see a model, select a STEP or IGES file in File Explorer. HEIC photos work the same way. If the preview pane is hidden, press Alt+P. Explorer windows that are already open must be closed and reopened.
+it.HowTo=Per vedere un modello, seleziona un file STEP o IGES in Esplora file. Lo stesso vale per le foto HEIC. Se il riquadro di anteprima è nascosto, premi Alt+P. Le finestre di Esplora file già aperte vanno chiuse e riaperte.
 
 [Files]
 Source: "{#Build}\*"; DestDir: "{app}"; Excludes: "*.old-*"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -86,19 +88,23 @@ Root: HKCU; Subkey: "{#Classes}\PartPeek.Model"; ValueType: string; ValueData: "
 Root: HKCU; Subkey: "{#Classes}\PartPeek.Model\DefaultIcon"; ValueType: string; ValueData: """{app}\PartPeek.exe"",0"
 Root: HKCU; Subkey: "{#Classes}\PartPeek.Model\shell\open\command"; ValueType: string; ValueData: """{app}\PartPeek.exe"" ""%1"""
 Root: HKCU; Subkey: "{#Classes}\PartPeek.Model\shellex\{#Preview}"; ValueType: string; ValueData: "{#Clsid}"
+Root: HKCU; Subkey: "{#Classes}\PartPeek.Photo"; ValueType: string; ValueData: "{cm:PhotoType}"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "{#Classes}\PartPeek.Photo\DefaultIcon"; ValueType: string; ValueData: "%SystemRoot%\System32\imageres.dll,-72"
+Root: HKCU; Subkey: "{#Classes}\PartPeek.Photo\shell\open\command"; ValueType: string; ValueData: """{app}\PartPeek.exe"" ""%1"""
+Root: HKCU; Subkey: "{#Classes}\PartPeek.Photo\shellex\{#Preview}"; ValueType: string; ValueData: "{#Clsid}"
 
 ; File types. The preview keys are removed in [Code], and only if they still point to PartPeek.
-#dim Exts[6] {".step", ".stp", ".iges", ".igs", ".f3d", ".f3z"}
+#dim Exts[8] {".step", ".stp", ".iges", ".igs", ".heic", ".heif", ".f3d", ".f3z"}
 #define I
 #sub PreviewKey
 Root: HKCU; Subkey: "{#Classes}\{#Exts[I]}\shellex\{#Preview}"; ValueType: string; ValueData: "{#Clsid}"
 #endsub
 #sub OpenWithKey
-Root: HKCU; Subkey: "{#Classes}\{#Exts[I]}\OpenWithProgids"; ValueType: string; ValueName: "PartPeek.Model"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "{#Classes}\{#Exts[I]}\OpenWithProgids"; ValueType: string; ValueName: "{#I < 4 ? "PartPeek.Model" : "PartPeek.Photo"}"; ValueData: ""; Flags: uninsdeletevalue
 #endsub
-#for {I = 0; I < 6; I++} PreviewKey
+#for {I = 0; I < 8; I++} PreviewKey
 ; Fusion files (the last two) get the preview only: Fusion stays the program that opens them
-#for {I = 0; I < 4; I++} OpenWithKey
+#for {I = 0; I < 6; I++} OpenWithKey
 
 [UninstallDelete]
 ; Browser cache and local log, created while the app runs
@@ -178,6 +184,8 @@ begin
     RemovePreviewKey('.stp');
     RemovePreviewKey('.iges');
     RemovePreviewKey('.igs');
+    RemovePreviewKey('.heic');
+    RemovePreviewKey('.heif');
     RemovePreviewKey('.f3d');
     RemovePreviewKey('.f3z');
   end;

@@ -33,8 +33,11 @@ Così me lo sono fatto, per il mio lavoro: selezioni un file, vedi il pezzo, pas
 | STEP (`.step`, `.stp`) | 3D interattivo |
 | IGES (`.iges`, `.igs`) | 3D interattivo |
 | Autodesk Fusion (`.f3d`, `.f3z`) | L'immagine che Fusion ha salvato nel file |
+| Foto dell'iPhone (`.heic`, `.heif`) | La foto, con zoom, data e modello del telefono |
 
 Fusion salva la geometria in un formato chiuso, quindi per quei file qui l'anteprima 3D non è possibile.
+
+Le foto HEIC non sono file CAD, ma hanno lo stesso problema: Windows le mostra solo con un'estensione a pagamento. PartPeek le decodifica da solo.
 
 ## Installazione
 
@@ -57,11 +60,13 @@ Il programma di installazione non ha una firma digitale, quindi Windows può mos
 | Vista fronte / destra / alto | <kbd>1</kbd> / <kbd>3</kbd> / <kbd>7</kbd> |
 | Spigoli, wireframe | <kbd>E</kbd>, <kbd>W</kbd> |
 
-Nel riquadro di anteprima, se i tasti non rispondono clicca prima sul modello.
+Per le foto: trascina per spostarti, rotella per lo zoom, doppio clic o <kbd>1</kbd> per le dimensioni reali, <kbd>F</kbd> per adattare. Nella finestra, <kbd>←</kbd> e <kbd>→</kbd> scorrono le foto HEIC della cartella.
+
+Nel riquadro di anteprima, se i tasti non rispondono clicca prima sul modello o sulla foto.
 
 ## C'è anche la finestra
 
-Quando il riquadro è troppo piccolo, clicca col destro su un file STEP o IGES e scegli *Apri con → PartPeek*. Puoi anche avviare PartPeek dal menu Start e trascinarci dentro un file. La finestra apre anche i file BREP (`.brep`, `.brp`).
+Quando il riquadro è troppo piccolo, clicca col destro su un file STEP, IGES o HEIC e scegli *Apri con → PartPeek*. Puoi anche avviare PartPeek dal menu Start e trascinarci dentro un file. La finestra apre anche i file BREP (`.brep`, `.brp`).
 
 <div align="center">
 <img src="docs/window.png" alt="Lo stesso modello nella finestra di PartPeek" width="640">

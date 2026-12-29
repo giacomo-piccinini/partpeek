@@ -33,8 +33,11 @@ So I made this for my own work: select a file, see the part, move on to the next
 | STEP (`.step`, `.stp`) | Interactive 3D |
 | IGES (`.iges`, `.igs`) | Interactive 3D |
 | Autodesk Fusion (`.f3d`, `.f3z`) | The picture Fusion saved in the file |
+| iPhone photos (`.heic`, `.heif`) | The photo, with zoom, date and phone model |
 
 Fusion keeps its geometry in a closed format, so a 3D preview of those files is not possible here.
+
+HEIC photos are not CAD files, but they have the same problem: Windows shows them only with a paid extension. PartPeek decodes them on its own.
 
 ## Installation
 
@@ -57,11 +60,13 @@ The setup is not digitally signed, so Windows may show a "Windows protected your
 | Front / right / top view | <kbd>1</kbd> / <kbd>3</kbd> / <kbd>7</kbd> |
 | Edges, wireframe | <kbd>E</kbd>, <kbd>W</kbd> |
 
-In the preview pane, click the model first if the keys do not respond. The buttons are currently in Italian only.
+For photos: drag to pan, wheel to zoom, double click or <kbd>1</kbd> for actual size, <kbd>F</kbd> to fit. In the window, <kbd>←</kbd> and <kbd>→</kbd> go through the HEIC photos in the folder.
+
+In the preview pane, click the model or the photo first if the keys do not respond. The buttons are currently in Italian only.
 
 ## There is a window too
 
-When the preview pane is too small, right-click a STEP or IGES file and choose *Open with → PartPeek*. You can also start PartPeek from the Start menu and drag a file into it. The window opens BREP files (`.brep`, `.brp`) as well.
+When the preview pane is too small, right-click a STEP, IGES or HEIC file and choose *Open with → PartPeek*. You can also start PartPeek from the Start menu and drag a file into it. The window opens BREP files (`.brep`, `.brp`) as well.
 
 <div align="center">
 <img src="docs/window.png" alt="The same model in the PartPeek window" width="640">
@@ -74,17 +79,18 @@ flowchart LR
     A["File Explorer"] --> B["Preview handler<br>PartPeek.Core.dll"]
     B -->|starts| C["PartPeek.exe<br>--preview"]
     C -->|STEP, IGES| D["WebView2<br>OpenCascade + three.js"]
+    C -->|HEIC| F["WebView2<br>libheif"]
     C -->|Fusion| E["Picture saved<br>in the file"]
 ```
 
 The preview handler that Explorer loads is deliberately tiny. It only starts `PartPeek.exe`, which draws inside the preview pane from a separate process and closes when the pane goes away.
 
-[OpenCascade](https://github.com/Open-Cascade-SAS/OCCT), compiled to WebAssembly by [occt-import-js](https://github.com/kovacsv/occt-import-js), converts the model to triangles. [three.js](https://threejs.org) draws them.
+[OpenCascade](https://github.com/Open-Cascade-SAS/OCCT), compiled to WebAssembly by [occt-import-js](https://github.com/kovacsv/occt-import-js), converts the model to triangles. [three.js](https://threejs.org) draws them. Photos are decoded by [libheif](https://github.com/strukturag/libheif), also in WebAssembly.
 
 | Path | Contents |
 |---|---|
 | `src/` | C# source: preview handler, application and WebView2 host |
-| `web/` | The 3D view, with its libraries in `web/vendor/` |
+| `web/` | The 3D view and the photo view, with its libraries in `web/vendor/` |
 | `lib/` | .NET libraries used by the build |
 | `examples/` | Sample model, made for this project |
 | `installer/` | Setup definition for Inno Setup, including the registry entries |

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>PartPeek</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<style>
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; cursor: grab; }
+  canvas.moving { cursor: grabbing; }
+</style>
+</head>
+<body>
+  <canvas id="photo"></canvas>
+
+  <div class="bar hide" id="bar">
+    <button data-act="prev" id="prevBtn" class="hide" title="Foto precedente (←)">◀</button>
+    <button data-act="next" id="nextBtn" class="hide" title="Foto successiva (→)">▶</button>
+    <button data-act="fit" title="Adatta alla finestra (F)">Adatta</button>
+    <button data-act="full" title="Dimensioni reali (1)">100%</button>
+    <button data-act="open" id="openBtn" title="Apri un altro file (O)">Apri…</button>
+  </div>
+
+  <div id="info" class="hide">
+    <div class="name" id="infoName"></div>
+    <div class="meta" id="infoMeta"></div>
+  </div>
+
+  <div id="status"></div>
+
+  <input type="file" id="picker" accept=".heic,.heif,.step,.stp,.iges,.igs,.brep,.brp" class="hide">
+  <script type="module" src="photo.js"></script>
+</body>
+</html>
